@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShieldGate | Phishing URL Detection & Analysis Hub</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    
+    <header class="app-header">
+        <div class="container header-container">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 22C12 22 20 18 20 12V5L12 2L4 5V12C4 18 12 22 12 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M9 11L11 13L15 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="logo-text">Shield<span class="logo-accent">Gate</span></span>
+            </div>
+            
+            <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme">
+                <!-- Sun Icon -->
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <!-- Moon Icon -->
+                <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="container app-content">
+        <section class="intro-section">
+            <h1 class="main-title">Cyber Security Phishing URL Detection</h1>
+            <p class="subtitle">Analyze. Detect. Protect. Instantly check if a link is safe or suspicious using heuristic intelligence.</p>
+        </section>
+
+        <div class="dashboard-grid">
+            <!-- Left Side: URL Scanner & Results -->
+            <div class="scanner-column">
+                <div class="card scanner-card">
+                    <div class="card-header">
+                        <h2>Scan a URL</h2>
+                        <span class="badge">Real-time Check</span>
+                    </div>
+                    <form id="scanner-form" class="scanner-form">
+                        <div class="input-wrapper">
+                            <input 
+                                type="text" 
+                                id="url-input" 
+                                placeholder="Enter URL here (e.g., https://example.com)" 
+                                required 
+                                autocomplete="off"
+                            >
+                            <button type="submit" id="submit-btn" class="btn btn-primary">
+                                <span class="btn-text">CHECK</span>
+                                <span class="loader-spinner hidden"></span>
+                            </button>
+                        </div>
+                        <div class="validation-message hidden" id="validation-msg"></div>
+                    </form>
+
+                    <!-- Scanning Simulation Screen -->
+                    <div id="scanning-screen" class="scanning-screen hidden">
+                        <div class="scanner-overlay">
+                            <div class="scanner-laser"></div>
+                        </div>
+                        <div class="scanning-steps">
+                            <div class="step-item" id="step-1"><span class="step-status-icon"></span> Analyzing URL syntax...</div>
+                            <div class="step-item" id="step-2"><span class="step-status-icon"></span> Parsing domain and subdomains...</div>
+                            <div class="step-item" id="step-3"><span class="step-status-icon"></span> Inspecting security protocols...</div>
+                            <div class="step-item" id="step-4"><span class="step-status-icon"></span> Running heuristics and keyword scans...</div>
+                        </div>
+                    </div>
+
+                    <!-- Result Panel -->
+                    <div id="result-panel" class="result-panel hidden">
+                        <div class="result-summary">
+                            <div class="result-shield-container">
+                                <!-- Safe Shield -->
+                                <div id="shield-safe" class="shield shield-safe hidden">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                        <path d="M9 11l2 2 4-4"/>
+                                    </svg>
+                                    <h3>SAFE</h3>
+                                    <p>This URL appears to be safe.</p>
+                                </div>
+                                <!-- Suspicious Shield -->
+                                <div id="shield-suspicious" class="shield shield-suspicious hidden">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                        <line x1="12" y1="9" x2="12" y2="13"/>
+                                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                                    </svg>
+                                    <h3>SUSPICIOUS</h3>
+                                    <p>This URL contains high risk indicators.</p>
+                                </div>
+                            </div>
+
+                            <div class="result-score-container">
+                                <div class="score-circle">
+                                    <svg class="progress-ring" width="120" height="120">
+                                        <circle class="progress-ring-bg" stroke="var(--bg-card-border)" stroke-width="8" fill="transparent" r="50" cx="60" cy="60" />
+                                        <circle class="progress-ring-bar" stroke="var(--accent-blue)" stroke-width="8" fill="transparent" r="50" cx="60" cy="60" />
+                                    </svg>
+                                    <div class="score-text">
+                                        <span id="score-val">0</span><span class="score-pct">%</span>
+                                        <span class="score-label">Risk Score</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Technical Breakdown -->
+                        <div class="result-breakdown">
+                            <h4>Analysis Heuristic Checklist</h4>
+                            <div class="checklist-items" id="checklist-items">
+                                <!-- Dynamic check items go here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: History & Guides -->
+            <div class="sidebar-column">
+                <!-- History Card -->
+                <div class="card history-card">
+                    <div class="card-header">
+                        <h2>Recent Scans</h2>
+                        <button id="clear-history" class="btn-text-action">Clear</button>
+                    </div>
+                    <div class="history-list" id="history-list">
+                        <div class="empty-history">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="36" height="36">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            <p>No recent scans. Check a URL to start history tracking.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- educational info card -->
+                <div class="card info-card">
+                    <div class="card-header">
+                        <h2>Phishing Indicators Guide</h2>
+                    </div>
+                    <div class="info-content">
+                        <div class="info-item">
+                            <span class="info-icon">@</span>
+                            <div>
+                                <h5>Masked Domains</h5>
+                                <p>Using an "@" symbol redirects traffic to the domain specified <i>after</i> it, deceiving users who only look at the start of the URL.</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">http</span>
+                            <div>
+                                <h5>Insecure Protocol</h5>
+                                <p>Standard HTTP transfers credentials in plaintext. Phishing attackers often deploy HTTP sites to bypass secure hosting verifications.</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">ip</span>
+                            <div>
+                                <h5>Raw IP Hosts</h5>
+                                <p>Legitimate organizations rarely host services directly on IP addresses (like 192.168.x.x) instead of clean domain names.</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">...</span>
+                            <div>
+                                <h5>Subdomain Spoofing</h5>
+                                <p>Attackers create complex subdomains (e.g. apple.support.verification.attacker.com) to mimic genuine brands.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <div class="container footer-container">
+            <p>&copy; 2026 ShieldGate Security Labs. All Rights Reserved.</p>
+            <p>Developed with Vanilla CSS, JS & Python Flask.</p>
+        </div>
+    </footer>
+
+    <!-- Main Frontend Logic -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
